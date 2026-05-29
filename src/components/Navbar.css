@@ -1,0 +1,209 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 16px 40px;
+    background: var(--bg-navbar);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: background var(--transition-fast), padding var(--transition-fast);
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    user-select: none;
+}
+
+.logo span {
+    color: var(--primary);
+    margin-left: 6px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 32px;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    position: relative;
+    padding: 6px 0;
+    transition: color var(--transition-fast);
+}
+
+.nav-links a:hover {
+    color: var(--text-main);
+}
+
+/* Gold underline on hover & active */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary);
+    transition: width var(--transition-fast);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active-link::after {
+    width: 100%;
+}
+
+.nav-links a.active-link {
+    color: var(--primary);
+}
+
+/* Add Car CTA Button */
+.nav-add-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(226, 168, 43, 0.08);
+    border: 1px solid var(--primary);
+    color: var(--primary) !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    padding: 10px 20px !important;
+    border-radius: 30px;
+    transition: all var(--transition-fast) !important;
+}
+
+.nav-add-btn::after {
+    display: none !important; /* Hide standard underline */
+}
+
+.nav-add-btn:hover {
+    background: var(--primary) !important;
+    color: var(--text-dark) !important;
+    box-shadow: 0 4px 12px var(--primary-glow);
+    transform: translateY(-1px);
+}
+
+.nav-logout-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid #ef4444;
+    color: #ef4444;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.nav-logout-btn:hover {
+    background: #ef4444;
+    color: var(--text-main);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+    transform: translateY(-1px);
+}
+
+.btn-icon {
+    font-size: 12px;
+}
+
+/* Mobile Hamburger Menu */
+.menu-icon {
+    display: none;
+    font-size: 24px;
+    color: var(--text-main);
+    cursor: pointer;
+    z-index: 1001;
+    transition: color var(--transition-fast);
+}
+
+.menu-icon:hover {
+    color: var(--primary);
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 16px 24px;
+    }
+
+    .menu-icon {
+        display: block;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: #090e1a;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding: 100px 32px 40px;
+        gap: 28px;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+        border-left: 1px solid var(--border);
+        transition: right var(--transition-normal);
+        backdrop-filter: blur(25px);
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-links a {
+        font-size: 18px;
+        display: block;
+        width: 100%;
+        padding: 8px 0;
+    }
+
+    .nav-links a::after {
+        bottom: -2px;
+    }
+
+    .nav-btn-container {
+        margin-top: 12px;
+        width: 100%;
+    }
+
+    .nav-add-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 14px !important;
+        font-size: 16px !important;
+    }
+
+    .nav-logout-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 14px;
+        font-size: 16px;
+    }
+}

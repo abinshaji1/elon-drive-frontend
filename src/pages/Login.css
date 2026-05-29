@@ -1,0 +1,100 @@
+.login-container {
+    max-width: 480px;
+    width: 100%;
+    margin: 40px auto;
+    padding: 40px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow-md);
+    backdrop-filter: blur(16px);
+    animation: fadeInUp var(--transition-normal);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.login-header h2 {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text-main);
+    margin: 0 0 10px 0;
+    letter-spacing: -0.5px;
+}
+
+.login-header p {
+    color: var(--text-muted);
+    font-size: 15px;
+    margin: 0;
+}
+
+/* Custom Login Form Fields */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-field-icon {
+    position: absolute;
+    left: 16px;
+    color: #475569;
+    font-size: 16px;
+    pointer-events: none;
+    transition: color var(--transition-fast);
+}
+
+.input-with-icon .form-input {
+    padding-left: 48px; /* Offset text to make room for icon */
+}
+
+.input-with-icon:focus-within .input-field-icon {
+    color: var(--primary);
+}
+
+/* Login Action Button */
+.login-btn {
+    width: 100%;
+    padding: 16px;
+    background-color: var(--primary);
+    color: var(--text-dark);
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(226, 168, 43, 0.25);
+    transition: all var(--transition-fast);
+}
+
+.login-btn:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(226, 168, 43, 0.4);
+}
+
+.login-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.login-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Responsive constraints */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 24px;
+        margin: 20px auto;
+    }
+}
